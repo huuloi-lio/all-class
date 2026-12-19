@@ -17,4 +17,4 @@ export const TRIANGLE_ROWS: string[][] = [
 
 export const PASSCODE_CLASS = '31072013';
 export const PASSCODE_SPECIAL = '31012013';
-export const SPECIAL_REDIRECT_URL = 'https://iloveyou-lio-b6a9.vercel.app';
+export const SPECIAL_REDIRECT_URL = 'https://iloveyou-lemon-theta.vercel.app/';
