@@ -1,0 +1,6 @@
+{
+  "name": "Merry Christmas 8A4",
+  "description": "A magical winter Christmas surprise experience with a passcode lock, 3D doorway reveal, Santa greeting, and a glowing Christmas tree made of 40 class 8A4 member names.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

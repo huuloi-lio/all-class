@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-midnight-950: #040915;
+  --color-midnight-900: #071226;
+  --color-midnight-800: #0d2140;
+  --color-midnight-700: #16335e;
+  --color-gold-100: #fff6d9;
+  --color-gold-200: #fae09a;
+  --color-gold-300: #f2c865;
+  --color-gold-400: #dca63e;
+  --color-gold-500: #b88225;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #040915;
+    color: #f8fbff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Midnight winter sky background */
+.winter-bg {
+  background: radial-gradient(ellipse 85% 60% at 50% 0%, #14305a 0%, #091831 45%, #040915 100%);
+}
+
+.winter-bg-deep {
+  background: radial-gradient(ellipse 100% 70% at 50% 25%, #163460 0%, #08152b 52%, #030711 100%);
+}
+
+/* Metallic gold text treatment */
+.text-gold-foil {
+  background: linear-gradient(180deg, #fff8de 0%, #f5d27b 48%, #c9922c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-glow {
+  text-shadow:
+    0 0 18px rgba(242, 200, 101, 0.55),
+    0 0 42px rgba(220, 166, 62, 0.28);
+}
+
+.tree-name-glow {
+  text-shadow:
+    0 0 10px rgba(245, 210, 123, 0.38),
+    0 0 22px rgba(255, 246, 217, 0.16);
+}
+
+.tree-name-radiant {
+  text-shadow:
+    0 0 12px rgba(255, 232, 160, 0.92),
+    0 0 26px rgba(242, 200, 101, 0.72),
+    0 0 44px rgba(217, 155, 48, 0.48);
+}
+
+/* Keypad shake on wrong passcode */
+@keyframes passcode-shake {
+  0%, 100% { transform: translateX(0); }
+  14% { transform: translateX(-11px); }
+  28% { transform: translateX(10px); }
+  42% { transform: translateX(-8px); }
+  56% { transform: translateX(7px); }
+  70% { transform: translateX(-4px); }
+  84% { transform: translateX(3px); }
+}
+
+.animate-shake {
+  animation: passcode-shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Passcode dot pop */
+@keyframes dot-pop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.animate-dot-pop {
+  animation: dot-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle floating / breathing */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+.animate-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+/* Santa natural blink (only eyelids scaleY) */
+@keyframes santa-blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.08); }
+}
+
+.animate-santa-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santa-blink 5.2s ease-in-out infinite;
+}
+
+/* Santa hat pom-pom gentle sway */
+@keyframes hat-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+.animate-hat-sway {
+  transform-origin: 50% 60%;
+  animation: hat-sway 3.8s ease-in-out infinite;
+}
+
+/* Star radiant pulse */
+@keyframes star-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.85)) drop-shadow(0 0 28px rgba(242, 188, 72, 0.55));
+  }
+  50% {
+    transform: scale(1.1) rotate(3deg);
+    filter: drop-shadow(0 0 20px rgba(255, 240, 175, 1)) drop-shadow(0 0 48px rgba(242, 195, 80, 0.85));
+  }
+}
+
+.animate-star-pulse {
+  animation: star-pulse 2.6s ease-in-out infinite;
+}
+
+/* Key arrival & rotation sequence */
+@keyframes key-glide-in {
+  0% {
+    opacity: 0;
+    transform: translate(-180px, 70px) rotate(-32deg) scale(0.86);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-90px, 28px) rotate(-14deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes key-turn-unlock {
+  0% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(0.95);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(0.86);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(90deg) scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(90deg) scale(0.76);
+  }
+}
+
+.key-glide {
+  animation: key-glide-in 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.key-turn {
+  animation: key-turn-unlock 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Volumetric light shimmer behind open door */
+@keyframes rays-breathe {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.animate-rays {
+  animation: rays-breathe 2.8s ease-in-out infinite;
+}
+
+/* Reveal upward entrance */
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Ornament subtle twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* Spark burst particle on unlock */
+@keyframes spark-out {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+}
+
+.animate-spark {
+  animation: spark-out 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tree 3D-like panel sheen */
+.door-wood {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 150, 0.025) 0px,
+      rgba(255, 210, 150, 0.025) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #4b2a19 0%, #331b0f 48%, #211008 100%);
+}
+
+.door-frame {
+  background: linear-gradient(160deg, #2d3e5a 0%, #17243a 42%, #0c1424 100%);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-santa-blink,
+  .animate-hat-sway,
+  .animate-star-pulse,
+  .animate-rays,
+  .animate-twinkle {
+    animation: none !important;
+  }
+}
