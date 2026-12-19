@@ -50,21 +50,35 @@
 
 .text-gold-glow {
   text-shadow:
-    0 0 18px rgba(242, 200, 101, 0.55),
-    0 0 42px rgba(220, 166, 62, 0.28);
+    0 0 14px rgba(242, 200, 101, 0.52),
+    0 0 32px rgba(220, 166, 62, 0.24);
 }
 
 .tree-name-glow {
-  text-shadow:
-    0 0 10px rgba(245, 210, 123, 0.38),
-    0 0 22px rgba(255, 246, 217, 0.16);
+  text-shadow: 0 0 10px rgba(245, 210, 123, 0.36);
 }
 
 .tree-name-radiant {
   text-shadow:
-    0 0 12px rgba(255, 232, 160, 0.92),
-    0 0 26px rgba(242, 200, 101, 0.72),
-    0 0 44px rgba(217, 155, 48, 0.48);
+    0 0 12px rgba(255, 232, 160, 0.85),
+    0 0 24px rgba(242, 200, 101, 0.55);
+}
+
+@media (max-width: 640px) {
+  .text-gold-glow {
+    text-shadow: 0 0 10px rgba(242, 200, 101, 0.45);
+  }
+  .tree-name-glow {
+    text-shadow: none;
+  }
+  .tree-name-radiant {
+    text-shadow: 0 0 9px rgba(255, 228, 152, 0.72);
+  }
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Keypad shake on wrong passcode */
@@ -126,19 +140,18 @@
   animation: hat-sway 3.8s ease-in-out infinite;
 }
 
-/* Star radiant pulse */
+/* Star radiant pulse — compositor-only (zero animated drop-shadow raster cost) */
 @keyframes star-pulse {
   0%, 100% {
     transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.85)) drop-shadow(0 0 28px rgba(242, 188, 72, 0.55));
   }
   50% {
-    transform: scale(1.1) rotate(3deg);
-    filter: drop-shadow(0 0 20px rgba(255, 240, 175, 1)) drop-shadow(0 0 48px rgba(242, 195, 80, 0.85));
+    transform: scale(1.09) rotate(2.5deg);
   }
 }
 
 .animate-star-pulse {
+  will-change: transform;
   animation: star-pulse 2.6s ease-in-out infinite;
 }
 
@@ -195,31 +208,31 @@
   animation: rays-breathe 2.8s ease-in-out infinite;
 }
 
-/* Reveal upward entrance */
+/* Reveal upward entrance — compositor-only (no blur filter re-rasterization on mobile) */
 @keyframes reveal-up {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
-    filter: blur(4px);
+    transform: translate3d(0, 16px, 0) scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .animate-reveal-up {
-  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  animation: reveal-up 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Ornament subtle twinkle */
+/* Ornament subtle twinkle — opacity only for 60fps on mobile */
 @keyframes twinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.88); }
-  50% { opacity: 1; transform: scale(1.22); }
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 1; }
 }
 
 .animate-twinkle {
+  will-change: opacity;
   animation: twinkle 2.4s ease-in-out infinite;
 }
 

@@ -212,15 +212,11 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
 
       {/* Centered Isosceles Triangle Christmas Tree */}
       <div
-        className={`relative my-auto flex w-full items-center justify-center transition-all duration-[1800ms] ease-out ${
-          showOverlay ? 'opacity-28 blur-[2.5px]' : 'opacity-100 blur-0'
+        className={`relative my-auto flex w-full items-center justify-center transition-opacity duration-[1600ms] ease-out ${
+          showOverlay ? 'opacity-22' : 'opacity-100'
         }`}
         style={{
           height: scaledHeight !== null ? `${scaledHeight}px` : 'auto',
-          transition:
-            stage === 'build'
-              ? 'opacity 1.8s ease-out, filter 1.8s ease-out'
-              : 'height 3.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease-out, filter 1.8s ease-out',
         }}
       >
         <div
@@ -232,19 +228,19 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
             transition:
               stage === 'build'
                 ? 'none'
-                : 'transform 3.2s cubic-bezier(0.22, 1, 0.36, 1)',
+                : 'transform 2.8s cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {/* Soft triangular evergreen + golden aura hugging the tall isosceles triangle shape */}
+          {/* Soft triangular evergreen + golden aura (pure feathered gradient, zero GPU blur filter) */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute left-1/2 top-[11%] -translate-x-1/2 transition-all duration-[2400ms] ${
+            className={`pointer-events-none absolute left-1/2 top-[11%] -translate-x-1/2 transition-opacity duration-[2000ms] ${
               isZoomedOut
-                ? 'opacity-100 scale-105'
+                ? 'opacity-100'
                 : trunkVisible
-                  ? 'opacity-90 scale-100'
+                  ? 'opacity-85'
                   : peakVisible
-                    ? 'opacity-60 scale-100'
+                    ? 'opacity-55'
                     : 'opacity-0'
             }`}
             style={{
@@ -252,9 +248,8 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
               height: '78%',
               clipPath: 'polygon(50% 0%, 100% 100%, 0% 100%)',
               background: isZoomedOut
-                ? 'linear-gradient(180deg, rgba(250, 216, 128, 0.28) 0%, rgba(36, 92, 68, 0.40) 45%, rgba(235, 190, 88, 0.32) 100%)'
-                : 'linear-gradient(180deg, rgba(245, 206, 110, 0.16) 0%, rgba(24, 72, 54, 0.30) 52%, rgba(16, 48, 42, 0.20) 100%)',
-              filter: 'blur(22px)',
+                ? 'radial-gradient(ellipse 68% 72% at 50% 58%, rgba(250, 216, 128, 0.24) 0%, rgba(36, 92, 68, 0.32) 48%, rgba(4, 9, 21, 0) 88%)'
+                : 'radial-gradient(ellipse 65% 68% at 50% 58%, rgba(245, 206, 110, 0.14) 0%, rgba(24, 72, 54, 0.24) 50%, rgba(4, 9, 21, 0) 88%)',
             }}
           />
 
@@ -325,11 +320,13 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
           >
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-[1800ms] ${
-                isZoomedOut
-                  ? 'h-28 w-28 bg-amber-200/50 blur-2xl'
-                  : 'h-20 w-20 bg-amber-300/32 blur-xl'
+              className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-[1600ms] ${
+                isZoomedOut ? 'h-32 w-32 opacity-100' : 'h-24 w-24 opacity-75'
               }`}
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255, 232, 160, 0.5) 0%, rgba(245, 200, 96, 0) 68%)',
+              }}
             />
             <svg
               viewBox="0 0 64 64"
@@ -365,10 +362,8 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
                   ref={(el) => {
                     rowRefs.current[rowIdx] = el;
                   }}
-                  className={`flex flex-nowrap items-center justify-center gap-x-2.5 transition-all duration-[950ms] ease-out sm:gap-x-3.5 ${
-                    isVisible
-                      ? 'translate-y-0 opacity-100 blur-0'
-                      : 'translate-y-2.5 opacity-0 blur-[3px]'
+                  className={`flex flex-nowrap items-center justify-center gap-x-2.5 transition-all duration-[900ms] ease-out sm:gap-x-3.5 ${
+                    isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2.5 opacity-0'
                   }`}
                 >
                   {row.map((member, mIdx) => {
@@ -409,9 +404,13 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
               }}
             />
             <div
-              className={`-mt-2 h-6 w-64 rounded-full blur-xl transition-all duration-[2200ms] ${
-                isZoomedOut ? 'bg-amber-200/60 scale-125' : 'bg-amber-200/28 scale-100'
+              className={`-mt-2 h-8 w-64 rounded-full transition-opacity duration-[1800ms] ${
+                isZoomedOut ? 'opacity-100' : 'opacity-65'
               }`}
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(253, 224, 140, 0.45) 0%, rgba(253, 224, 140, 0) 70%)',
+              }}
             />
           </div>
         </div>
@@ -432,8 +431,8 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
       {/* Cảnh 2: Wishes */}
       {(stage === 'scene2' || stage === 'scene2Out') && (
         <div
-          className={`pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-all duration-[1150ms] ease-out ${
-            stage === 'scene2Out' ? '-translate-y-2 opacity-0 blur-[3px]' : 'translate-y-0 opacity-100'
+          className={`pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-all duration-[1050ms] ease-out ${
+            stage === 'scene2Out' ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
           <div className="flex max-w-2xl flex-col items-center gap-6">
@@ -467,8 +466,8 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
       {/* Cảnh 3: Youth memories message */}
       {(stage === 'scene3' || stage === 'scene3Out') && (
         <div
-          className={`pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-all duration-[1150ms] ease-out ${
-            stage === 'scene3Out' ? '-translate-y-2 opacity-0 blur-[3px]' : 'translate-y-0 opacity-100'
+          className={`pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-all duration-[1050ms] ease-out ${
+            stage === 'scene3Out' ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
           <p

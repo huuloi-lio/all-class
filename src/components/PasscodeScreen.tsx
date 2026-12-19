@@ -113,13 +113,17 @@ export function PasscodeScreen({ onSuccess, onFirstInteraction }: PasscodeScreen
   return (
     <div
       className={`relative z-20 flex min-h-screen w-full flex-col items-center justify-center px-5 py-8 transition-all duration-700 ease-out ${
-        exiting ? 'scale-105 opacity-0 blur-[3px] pointer-events-none' : 'scale-100 opacity-100'
+        exiting ? 'scale-105 opacity-0 pointer-events-none' : 'scale-100 opacity-100'
       }`}
     >
-      {/* Subtle golden crown halo behind title */}
+      {/* Subtle golden crown halo behind title (pure radial gradient, zero GPU blur filter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[18%] h-56 w-80 rounded-full bg-amber-300/10 blur-[90px]"
+        className="pointer-events-none absolute top-[12%] h-72 w-96 rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(245, 208, 110, 0.14) 0%, rgba(245, 208, 110, 0) 70%)',
+        }}
       />
 
       <div className="relative flex w-full max-w-sm flex-col items-center text-center">
@@ -187,7 +191,7 @@ export function PasscodeScreen({ onSuccess, onFirstInteraction }: PasscodeScreen
                 className={`group flex aspect-square min-h-[58px] items-center justify-center rounded-full border text-xl font-medium tabular-nums transition-all duration-150 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 sm:text-2xl ${
                   active
                     ? 'scale-92 border-amber-300/80 bg-amber-300/25 text-amber-100 shadow-[0_0_20px_rgba(245,208,110,0.35)]'
-                    : 'border-slate-200/18 bg-slate-900/45 text-slate-100 backdrop-blur-md hover:border-amber-300/50 hover:bg-slate-800/60 hover:text-amber-100 active:scale-92'
+                    : 'border-slate-200/20 bg-slate-900/72 text-slate-100 hover:border-amber-300/50 hover:bg-slate-800/80 hover:text-amber-100 active:scale-92 sm:bg-slate-900/50 sm:backdrop-blur-sm'
                 }`}
               >
                 {digit}
@@ -203,7 +207,7 @@ export function PasscodeScreen({ onSuccess, onFirstInteraction }: PasscodeScreen
             className={`flex aspect-square min-h-[58px] items-center justify-center rounded-full border transition-all duration-150 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 ${
               pressedKey === 'del'
                 ? 'scale-92 border-amber-300/70 bg-amber-300/20 text-amber-100'
-                : 'border-slate-200/14 bg-slate-900/35 text-slate-300 backdrop-blur-md hover:border-slate-200/35 hover:bg-slate-800/50 hover:text-white active:scale-92'
+                : 'border-slate-200/16 bg-slate-900/65 text-slate-300 hover:border-slate-200/35 hover:bg-slate-800/75 hover:text-white active:scale-92 sm:bg-slate-900/40 sm:backdrop-blur-sm'
             }`}
           >
             <Delete className="h-5 w-5" />
@@ -217,7 +221,7 @@ export function PasscodeScreen({ onSuccess, onFirstInteraction }: PasscodeScreen
             className={`flex aspect-square min-h-[58px] items-center justify-center rounded-full border text-xl font-medium tabular-nums transition-all duration-150 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 sm:text-2xl ${
               pressedKey === '0'
                 ? 'scale-92 border-amber-300/80 bg-amber-300/25 text-amber-100 shadow-[0_0_20px_rgba(245,208,110,0.35)]'
-                : 'border-slate-200/18 bg-slate-900/45 text-slate-100 backdrop-blur-md hover:border-amber-300/50 hover:bg-slate-800/60 hover:text-amber-100 active:scale-92'
+                : 'border-slate-200/20 bg-slate-900/72 text-slate-100 hover:border-amber-300/50 hover:bg-slate-800/80 hover:text-amber-100 active:scale-92 sm:bg-slate-900/50 sm:backdrop-blur-sm'
             }`}
           >
             0
@@ -233,7 +237,7 @@ export function PasscodeScreen({ onSuccess, onFirstInteraction }: PasscodeScreen
                 ? 'scale-92 border-amber-100 bg-amber-300 text-slate-950 shadow-[0_0_24px_rgba(245,208,110,0.65)]'
                 : code.length === MAX_LEN
                   ? 'border-amber-200/90 bg-gradient-to-b from-amber-200 to-amber-400 text-slate-950 shadow-[0_0_22px_rgba(245,208,110,0.45)] hover:brightness-110 active:scale-92'
-                  : 'border-amber-300/35 bg-amber-300/12 text-amber-200 backdrop-blur-md hover:border-amber-300/65 hover:bg-amber-300/22 active:scale-92'
+                  : 'border-amber-300/38 bg-amber-300/18 text-amber-200 hover:border-amber-300/65 hover:bg-amber-300/26 active:scale-92 sm:backdrop-blur-sm'
             }`}
           >
             <Check className="h-5 w-5 stroke-[2.5]" />

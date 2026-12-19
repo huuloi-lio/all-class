@@ -77,19 +77,22 @@ export function DoorScene({ onComplete }: DoorSceneProps) {
       <div
         className="relative flex items-center justify-center will-change-transform"
         style={{
-          perspective: '1300px',
-          transform: isZooming ? 'scale(4.6) translateZ(140px)' : 'scale(1) translateZ(0px)',
-          transition: isZooming ? 'transform 2.2s cubic-bezier(0.55, 0.04, 0.68, 0.32)' : 'none',
+          perspective: '1200px',
+          transform: isZooming ? 'scale(3.8) translateZ(100px)' : 'scale(1) translateZ(0px)',
+          transition: isZooming ? 'transform 2.1s cubic-bezier(0.55, 0.04, 0.68, 0.32)' : 'none',
         }}
       >
-        {/* Warm ambient moonlit ring behind the doorway */}
+        {/* Warm ambient moonlit ring behind the doorway (pure radial gradient, zero GPU blur filter) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-24 rounded-full blur-[90px] transition-all duration-[1800ms] ${
-            isDoorOpen
-              ? 'bg-amber-300/38 scale-125 opacity-100'
-              : 'bg-sky-300/12 scale-100 opacity-80'
+          className={`pointer-events-none absolute -inset-28 rounded-full transition-opacity duration-[1600ms] ${
+            isDoorOpen ? 'opacity-100' : 'opacity-60'
           }`}
+          style={{
+            background: isDoorOpen
+              ? 'radial-gradient(circle, rgba(252, 211, 110, 0.36) 0%, rgba(252, 211, 110, 0) 68%)'
+              : 'radial-gradient(circle, rgba(125, 195, 252, 0.16) 0%, rgba(125, 195, 252, 0) 68%)',
+          }}
         />
 
         {/* Doorway architecture frame */}
@@ -328,11 +331,14 @@ export function DoorScene({ onComplete }: DoorSceneProps) {
           {/* Warm golden floor spill when door opens */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute -bottom-16 left-1/2 h-24 w-[180%] -translate-x-1/2 rounded-full blur-2xl transition-all duration-[1800ms] ${
-              isDoorOpen
-                ? 'bg-gradient-to-b from-amber-200/65 to-transparent opacity-100'
-                : 'bg-sky-200/10 opacity-40'
+            className={`pointer-events-none absolute -bottom-16 left-1/2 h-24 w-[180%] -translate-x-1/2 rounded-full transition-opacity duration-[1600ms] ${
+              isDoorOpen ? 'opacity-100' : 'opacity-40'
             }`}
+            style={{
+              background: isDoorOpen
+                ? 'radial-gradient(ellipse at top, rgba(253, 224, 140, 0.52) 0%, rgba(253, 224, 140, 0) 70%)'
+                : 'radial-gradient(ellipse at top, rgba(186, 224, 255, 0.12) 0%, rgba(186, 224, 255, 0) 70%)',
+            }}
           />
         </div>
       </div>

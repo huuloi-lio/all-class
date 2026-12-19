@@ -109,7 +109,7 @@ export function App() {
         type="button"
         onClick={toggleMute}
         aria-label={muted || !audioStarted ? 'Bật nhạc nền Giáng Sinh' : 'Tắt nhạc nền'}
-        className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/25 bg-slate-950/45 text-amber-100/90 backdrop-blur-md transition-all hover:border-amber-200/60 hover:bg-slate-900/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 sm:right-5 sm:top-5"
+        className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/25 bg-slate-950/75 text-amber-100/90 transition-all hover:border-amber-200/60 hover:bg-slate-900/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 sm:right-5 sm:top-5 sm:bg-slate-950/45 sm:backdrop-blur-sm"
       >
         {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
       </button>
@@ -157,7 +157,7 @@ export function App() {
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex items-center gap-2 border border-slate-200/25 bg-slate-900/45 px-5 py-2.5 text-xs font-medium tracking-[0.12em] text-slate-200 backdrop-blur-md transition-all hover:border-amber-200/50 hover:text-amber-100"
+              className="inline-flex items-center gap-2 border border-slate-200/25 bg-slate-900/72 px-5 py-2.5 text-xs font-medium tracking-[0.12em] text-slate-200 transition-all hover:border-amber-200/50 hover:text-amber-100 sm:bg-slate-900/45 sm:backdrop-blur-sm"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Quay lại</span>

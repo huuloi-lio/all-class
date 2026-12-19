@@ -46,15 +46,19 @@ export function SantaGreeting({ onComplete }: SantaGreetingProps) {
   return (
     <div
       className={`relative z-20 flex min-h-screen w-full flex-col items-center justify-center px-6 py-10 text-center transition-all duration-[1150ms] ease-out ${
-        step === 6 ? 'scale-105 opacity-0 blur-[3px]' : 'scale-100 opacity-100'
+        step === 6 ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
       }`}
     >
-      {/* Soft warm halo behind the mascot */}
+      {/* Soft warm halo behind the mascot (radial gradient, zero GPU blur filter) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[25%] h-64 w-64 rounded-full blur-[90px] transition-all duration-1000 ${
-          isBeaming || isGreeting ? 'bg-amber-200/24 scale-110' : 'bg-amber-300/14 scale-100'
+        className={`pointer-events-none absolute top-[20%] h-80 w-80 rounded-full transition-opacity duration-1000 ${
+          isBeaming || isGreeting ? 'opacity-100' : 'opacity-65'
         }`}
+        style={{
+          background:
+            'radial-gradient(circle, rgba(252, 211, 128, 0.24) 0%, rgba(252, 211, 128, 0) 68%)',
+        }}
       />
 
       {/* Animated Square Cream Mascot with Mini Santa Sticker (faithful to attached image) */}
@@ -367,7 +371,7 @@ export function SantaGreeting({ onComplete }: SantaGreetingProps) {
         {step >= 1 && step <= 3 && (
           <div
             className={`flex flex-col items-center gap-5 transition-all duration-[850ms] ease-out ${
-              step === 3 ? '-translate-y-2 opacity-0 blur-[2px]' : 'translate-y-0 opacity-100'
+              step === 3 ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
             }`}
           >
             <p className="animate-reveal-up font-sans text-[clamp(1.45rem,4.5vw,2.2rem)] font-semibold tracking-wide text-gold-foil text-gold-glow">
