@@ -66,13 +66,15 @@
 
 @media (max-width: 640px) {
   .text-gold-glow {
-    text-shadow: 0 0 10px rgba(242, 200, 101, 0.45);
+    text-shadow: 0 0 11px rgba(242, 200, 101, 0.52);
   }
   .tree-name-glow {
-    text-shadow: none;
+    text-shadow: 0 0 6px rgba(245, 210, 123, 0.34);
   }
   .tree-name-radiant {
-    text-shadow: 0 0 9px rgba(255, 228, 152, 0.72);
+    text-shadow:
+      0 0 10px rgba(255, 232, 158, 0.8),
+      0 0 18px rgba(242, 200, 101, 0.42);
   }
 }
 
@@ -236,6 +238,17 @@ button {
   animation: twinkle 2.4s ease-in-out infinite;
 }
 
+/* 4-point diamond starlight glint — compositor-only transform + opacity */
+@keyframes glint {
+  0%, 100% { opacity: 0.32; transform: scale(0.76) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(10deg); }
+}
+
+.animate-glint {
+  will-change: transform, opacity;
+  animation: glint 3.1s ease-in-out infinite;
+}
+
 /* Spark burst particle on unlock */
 @keyframes spark-out {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
@@ -270,7 +283,8 @@ button {
   .animate-hat-sway,
   .animate-star-pulse,
   .animate-rays,
-  .animate-twinkle {
+  .animate-twinkle,
+  .animate-glint {
     animation: none !important;
   }
 }

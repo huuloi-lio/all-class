@@ -7,18 +7,27 @@ interface NameTreeSceneProps {
   onFinaleMusicFade: () => void;
 }
 
-// Subtle fairy-light ornaments positioned strictly along the steeper slopes of the tall triangle
-const ORNAMENTS = [
-  { top: '22%', left: '44%', color: '#ffdf85', delay: '0.2s' },
-  { top: '23%', left: '56%', color: '#ff9ca3', delay: '1.1s' },
-  { top: '35%', left: '38%', color: '#ffe8a8', delay: '0.7s' },
-  { top: '36%', left: '62%', color: '#b8e0ff', delay: '1.8s' },
-  { top: '49%', left: '30%', color: '#ff9ca3', delay: '0.4s' },
-  { top: '50%', left: '70%', color: '#ffdf85', delay: '1.3s' },
-  { top: '63%', left: '21%', color: '#b8e0ff', delay: '0.9s' },
-  { top: '64%', left: '79%', color: '#ffdf85', delay: '1.6s' },
-  { top: '77%', left: '11%', color: '#ff9ca3', delay: '0.3s' },
-  { top: '78%', left: '89%', color: '#ffe8a8', delay: '1.2s' },
+// Feathered fairy-light orbs and diamond starlight glints framing the linear isosceles triangle
+const ORNAMENTS: Array<{
+  top: string;
+  left: string;
+  color: string;
+  rgb: string;
+  delay: string;
+  glint?: boolean;
+}> = [
+  { top: '20%', left: '43%', color: '#ffe594', rgb: '255, 229, 148', delay: '0.2s', glint: true },
+  { top: '22%', left: '57%', color: '#ffadb3', rgb: '255, 173, 179', delay: '1.1s' },
+  { top: '34%', left: '36%', color: '#fff0bf', rgb: '255, 240, 191', delay: '0.7s' },
+  { top: '35%', left: '64%', color: '#b8e2ff', rgb: '184, 226, 255', delay: '1.8s', glint: true },
+  { top: '48%', left: '28%', color: '#ffadb3', rgb: '255, 173, 179', delay: '0.4s' },
+  { top: '49%', left: '72%', color: '#ffe085', rgb: '255, 224, 133', delay: '1.3s' },
+  { top: '62%', left: '19%', color: '#b8e2ff', rgb: '184, 226, 255', delay: '0.9s', glint: true },
+  { top: '63%', left: '81%', color: '#ffe594', rgb: '255, 229, 148', delay: '1.6s' },
+  { top: '76%', left: '10%', color: '#ffadb3', rgb: '255, 173, 179', delay: '0.3s' },
+  { top: '77%', left: '90%', color: '#fff0bf', rgb: '255, 240, 191', delay: '1.2s', glint: true },
+  { top: '43%', left: '50%', color: '#ffe8a3', rgb: '255, 232, 163', delay: '0.6s', glint: true },
+  { top: '70%', left: '49%', color: '#fff4cf', rgb: '255, 244, 207', delay: '1.4s', glint: true },
 ];
 
 export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeSceneProps) {
@@ -271,30 +280,47 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
             />
           </svg>
 
-          {/* Subtle twinkling fairy lights along the angled slopes */}
+          {/* Feathered radial fairy lights & 4-point starlight glints (zero heavy box-shadow cost on mobile) */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 transition-opacity duration-[1600ms] ${
               trunkVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {ORNAMENTS.map((o, idx) => (
-              <span
-                key={idx}
-                className="animate-twinkle absolute block rounded-full"
-                style={{
-                  top: o.top,
-                  left: o.left,
-                  width: isZoomedOut ? '8px' : '6px',
-                  height: isZoomedOut ? '8px' : '6px',
-                  backgroundColor: o.color,
-                  boxShadow: isZoomedOut
-                    ? `0 0 20px 5px ${o.color}`
-                    : `0 0 12px 2px ${o.color}`,
-                  animationDelay: o.delay,
-                }}
-              />
-            ))}
+            {ORNAMENTS.map((o, idx) =>
+              o.glint ? (
+                <svg
+                  key={idx}
+                  viewBox="0 0 24 24"
+                  className="animate-glint absolute -translate-x-1/2 -translate-y-1/2"
+                  style={{
+                    top: o.top,
+                    left: o.left,
+                    width: isZoomedOut ? '24px' : '18px',
+                    height: isZoomedOut ? '24px' : '18px',
+                    animationDelay: o.delay,
+                  }}
+                >
+                  <path
+                    d="M12 0 L13.8 10.2 L24 12 L13.8 13.8 L12 24 L10.2 13.8 L0 12 L10.2 10.2 Z"
+                    fill={o.color}
+                  />
+                </svg>
+              ) : (
+                <span
+                  key={idx}
+                  className="animate-twinkle absolute block -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    top: o.top,
+                    left: o.left,
+                    width: isZoomedOut ? '32px' : '22px',
+                    height: isZoomedOut ? '32px' : '22px',
+                    background: `radial-gradient(circle, #fffdf4 0%, ${o.color} 22%, rgba(${o.rgb}, 0.36) 50%, rgba(${o.rgb}, 0) 76%)`,
+                    animationDelay: o.delay,
+                  }}
+                />
+              ),
+            )}
           </div>
 
           {/* 1. PEAK NAME ABOVE THE STAR: THẢO ANH */}
@@ -321,13 +347,29 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-[1600ms] ${
-                isZoomedOut ? 'h-32 w-32 opacity-100' : 'h-24 w-24 opacity-75'
+                isZoomedOut ? 'h-40 w-40 opacity-100' : 'h-28 w-28 opacity-85'
               }`}
               style={{
                 background:
-                  'radial-gradient(circle, rgba(255, 232, 160, 0.5) 0%, rgba(245, 200, 96, 0) 68%)',
+                  'radial-gradient(circle, rgba(255, 240, 184, 0.62) 0%, rgba(248, 208, 102, 0.24) 42%, rgba(245, 200, 96, 0) 72%)',
               }}
             />
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[1200ms] sm:h-28 sm:w-28 ${
+                peakVisible ? 'opacity-65' : 'opacity-0'
+              }`}
+            >
+              <svg
+                viewBox="0 0 40 40"
+                className={`h-full w-full ${peakVisible ? 'animate-glint' : ''}`}
+              >
+                <path
+                  d="M20 0 L21.1 18.9 L40 20 L21.1 21.1 L20 40 L18.9 21.1 L0 20 L18.9 18.9 Z"
+                  fill="rgba(255, 243, 198, 0.78)"
+                />
+              </svg>
+            </div>
             <svg
               viewBox="0 0 64 64"
               className={`relative h-12 w-12 sm:h-14 sm:w-14 ${
@@ -492,6 +534,18 @@ export function NameTreeScene({ onFinaleZoom, onFinaleMusicFade }: NameTreeScene
           <p className="animate-reveal-up mt-4 font-sans text-[clamp(1.02rem,3vw,1.4rem)] font-medium tracking-wide text-amber-100/95 drop-shadow-[0_0_16px_rgba(245,205,110,0.4)]">
             Chúc mọi người một mùa Noel thật vui vẻ! 🎄
           </p>
+          <div
+            className="animate-reveal-up mt-7 flex flex-col items-center gap-2.5"
+            style={{ animationDelay: '450ms', animationFillMode: 'both' }}
+          >
+            <span
+              aria-hidden="true"
+              className="h-px w-16 bg-gradient-to-r from-transparent via-amber-200/55 to-transparent"
+            />
+            <p className="font-sans text-[clamp(0.95rem,2.6vw,1.18rem)] italic tracking-wider text-amber-200/88 tree-name-glow">
+              Của Hữu Lợi gửi tặng 8A4
+            </p>
+          </div>
         </div>
       )}
     </div>
